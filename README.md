@@ -216,14 +216,14 @@ They need their own packages, so reproduce with `uv run --script eval_rerankers.
 
 On the same 161 samples:
 
-| | Jev 1.16 | Jev 1.14 | Granite 4.0 1B (default) |
+| | Jev 1.16 | Jev 1.14 | Qwen3 1.7B (default) |
 |---|---|---|---|
-| Relevant text kept in the top 25% of lines | **98%** | 97% | 91% |
-| Text that can be cut while 90% of the relevant lines survive | **91%** | 85.5% | 73% |
-| Median time | 425 ms | 381 ms | **268 ms** |
-| Slowest | 1,903 ms | 3,378 ms | **475 ms** |
+| Relevant text kept in the top 25% of lines | **98%** | 97% | 90% |
+| Text that can be cut while 90% of the relevant lines survive | **91%** | 85.5% | 69% |
+| Median time | 425 ms | 381 ms | **196 ms** |
+| Slowest | 1,903 ms | 3,378 ms | **444 ms** |
 
-The main difference from Granite is in finding functions (95% against 81%). Jev's times include the network. Reproduce with `uv run eval_jev.py jev-1.16`, which reuses the saved answers ([1.16](bench/results/jev-1.16.json), [1.14](bench/results/jev-1.14.json)). The script takes any System One model OpenCode offers.
+The main difference from Qwen3 1.7B is in finding functions (95% against 75%). Jev's times include the network. Reproduce with `uv run eval_jev.py jev-1.16`, which reuses the saved answers ([1.16](bench/results/jev-1.16.json), [1.14](bench/results/jev-1.14.json)). The script takes any System One model OpenCode offers.
 
 Jev 1.13 Free is not scored: its usage limit stopped the test after 38 of the 161 samples.
 
